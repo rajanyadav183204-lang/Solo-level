@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Solo Leveling Tracker — Level Up Your Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#04040f;--card:#0a0a28;--card2:#0c0c30;
+  --border:#1a1a4a;--border2:#252560;
+  --blue:#2040ff;--blue2:#3355ff;--blue3:#4466ff;--cyan:#00ccff;
+  --gold:#c8961e;--gold2:#e2b040;--red:#ff2244;--green:#00ff88;
+  --text:#8899cc;--text2:#aabbdd;--bright:#ccdeff;--white:#eeeeff;
+  --fn:'Rajdhani',sans-serif;--fd:'Cinzel',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fn);background:var(--bg);color:var(--text2);overflow-x:hidden;}
+
+/* BG EFFECTS */
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(30,60,200,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(30,60,200,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.bg-glow{position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(20,40,200,.18) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.scan{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,20,.03) 3px,rgba(0,0,20,.03) 4px);pointer-events:none;z-index:1;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,4,15,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+.nav-logo{font-family:var(--fd);font-size:14px;letter-spacing:4px;color:var(--white);text-shadow:0 0 20px rgba(60,100,255,.6);}
+.nav-logo span{color:var(--gold2);}
+.nav-cta{background:linear-gradient(135deg,var(--blue),#1020cc);color:white;font-family:var(--fd);font-size:9px;letter-spacing:3px;border:none;padding:8px 16px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.nav-cta:hover{opacity:.8;transform:translateY(-1px);}
+
+/* HERO */
+.hero{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;}
+.hero-tag{font-size:9px;letter-spacing:8px;color:var(--blue3);margin-bottom:16px;opacity:0;animation:fadeUp .8s .2s both;}
+.hero-title{font-family:var(--fd);font-size:clamp(36px,12vw,80px);font-weight:900;color:var(--white);letter-spacing:3px;line-height:.95;text-shadow:0 0 40px rgba(40,80,255,.7);opacity:0;animation:fadeUp .8s .4s both;}
+.hero-title span{color:var(--gold2);display:block;}
+.hero-sub{font-family:var(--fd);font-size:clamp(9px,2.5vw,13px);letter-spacing:6px;color:var(--gold);margin-top:10px;opacity:0;animation:fadeUp .8s .6s both;}
+.hero-divider{display:flex;align-items:center;gap:12px;margin:24px auto;max-width:360px;opacity:0;animation:fadeUp .8s .7s both;}
+.hero-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);}
+.hero-gem{width:7px;height:7px;background:var(--blue2);transform:rotate(45deg);box-shadow:0 0 12px var(--blue2);}
+.hero-desc{font-size:15px;color:var(--text2);max-width:480px;line-height:1.7;opacity:0;animation:fadeUp .8s .8s both;}
+.hero-desc strong{color:var(--bright);}
+.hero-btns{display:flex;flex-direction:column;gap:12px;margin-top:32px;width:100%;max-width:340px;opacity:0;animation:fadeUp .8s 1s both;}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#1020cc);color:white;font-family:var(--fd);font-size:11px;letter-spacing:4px;border:none;padding:16px 24px;cursor:pointer;transition:all .25s;text-decoration:none;display:block;text-align:center;box-shadow:0 8px 30px rgba(30,60,255,.35);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(30,60,255,.5);}
+.btn-secondary{background:transparent;color:var(--text2);font-family:var(--fd);font-size:10px;letter-spacing:4px;border:1px solid var(--border2);padding:14px 24px;cursor:pointer;transition:all .25s;text-decoration:none;display:block;text-align:center;}
+.btn-secondary:hover{border-color:var(--blue3);color:var(--blue3);}
+.hero-note{font-size:10px;color:#3a3a7a;letter-spacing:2px;margin-top:10px;opacity:0;animation:fadeUp .8s 1.2s both;}
+
+/* PREVIEW */
+.preview-section{position:relative;z-index:10;padding:60px 20px;}
+.preview-inner{max-width:700px;margin:0 auto;}
+.section-tag{font-family:var(--fd);font-size:9px;letter-spacing:6px;color:var(--blue3);text-align:center;margin-bottom:10px;}
+.section-title{font-family:var(--fd);font-size:clamp(22px,6vw,40px);color:var(--white);text-align:center;margin-bottom:40px;letter-spacing:2px;}
+.section-title span{color:var(--gold2);}
+
+/* MOCKUP */
+.mockup{background:var(--card);border:1px solid var(--border2);padding:20px;position:relative;overflow:hidden;}
+.mockup::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue2),var(--cyan),transparent);}
+.mockup-bar{display:flex;align-items:center;gap:6px;margin-bottom:16px;}
+.mockup-dot{width:8px;height:8px;border-radius:50%;}
+.mockup-screen{background:rgba(6,6,20,.8);border:1px solid var(--border);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mock-card{background:var(--card2);border:1px solid var(--border);padding:12px;}
+.mock-label{font-size:8px;letter-spacing:3px;color:#3a3a7a;margin-bottom:4px;}
+.mock-val{font-family:var(--fd);font-size:22px;color:var(--blue3);}
+.mock-val.gold{color:var(--gold2);}
+.mock-val.green{color:var(--green);}
+.mock-bar{height:3px;background:var(--border);margin-top:8px;}
+.mock-fill{height:100%;border-radius:0;}
+.mock-full{grid-column:1/-1;}
+.mock-quest{background:var(--card2);border:1px solid var(--border);border-left:2px solid var(--blue2);padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.mock-check{width:16px;height:16px;border:1px solid var(--green);background:var(--green);display:flex;align-items:center;justify-content:center;font-size:9px;color:#000;flex-shrink:0;}
+.mock-check.empty{background:transparent;border-color:#3a3a7a;}
+.mock-qname{font-size:12px;color:var(--bright);font-weight:600;flex:1;}
+.mock-xp{font-family:var(--fd);font-size:11px;color:var(--blue3);}
+
+/* FEATURES */
+.features{position:relative;z-index:10;padding:60px 20px;}
+.features-inner{max-width:700px;margin:0 auto;}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.feat-card{background:var(--card);border:1px solid var(--border);padding:18px;position:relative;overflow:hidden;transition:all .2s;}
+.feat-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue2),transparent);opacity:0;transition:opacity .2s;}
+.feat-card:hover::before{opacity:1;}
+.feat-icon{font-size:22px;margin-bottom:10px;}
+.feat-name{font-family:var(--fd);font-size:12px;letter-spacing:2px;color:var(--white);margin-bottom:6px;}
+.feat-desc{font-size:11px;color:var(--text);line-height:1.6;}
+.feat-locked{position:absolute;top:10px;right:10px;font-size:8px;letter-spacing:2px;color:var(--gold2);background:rgba(200,150,30,.1);border:1px solid rgba(200,150,30,.3);padding:3px 7px;}
+.feat-free{position:absolute;top:10px;right:10px;font-size:8px;letter-spacing:2px;color:var(--green);background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);padding:3px 7px;}
+
+/* PRICING */
+.pricing{position:relative;z-index:10;padding:60px 20px;}
+.pricing-inner{max-width:700px;margin:0 auto;}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
+@media(max-width:480px){.price-grid{grid-template-columns:1fr;} .feat-grid{grid-template-columns:1fr;}}
+.price-card{background:var(--card);border:1px solid var(--border);padding:24px;position:relative;overflow:hidden;}
+.price-card.featured{border-color:var(--blue2);background:rgba(20,40,180,.12);}
+.price-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue2),var(--cyan),transparent);}
+.price-badge{position:absolute;top:14px;right:14px;font-size:8px;letter-spacing:2px;color:#000;background:var(--gold2);padding:4px 8px;font-family:var(--fd);}
+.price-plan{font-size:9px;letter-spacing:4px;color:var(--text);margin-bottom:10px;}
+.price-amount{font-family:var(--fd);font-size:44px;color:var(--white);line-height:1;}
+.price-amount.free{color:var(--green);}
+.price-amount.paid{color:var(--blue3);}
+.price-period{font-size:10px;color:#3a3a7a;letter-spacing:2px;margin-top:4px;}
+.price-divider{height:1px;background:var(--border);margin:16px 0;}
+.price-feature{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);margin-bottom:8px;}
+.price-feature .tick{color:var(--green);font-size:10px;}
+.price-feature .cross{color:#3a3a7a;font-size:10px;}
+.price-feature .lock{color:var(--gold2);font-size:10px;}
+.price-btn{width:100%;padding:13px;font-family:var(--fd);font-size:10px;letter-spacing:4px;border:none;cursor:pointer;margin-top:18px;transition:all .2s;display:block;text-align:center;text-decoration:none;}
+.price-btn.free-btn{background:transparent;color:var(--text2);border:1px solid var(--border2);}
+.price-btn.free-btn:hover{border-color:var(--green);color:var(--green);}
+.price-btn.paid-btn{background:linear-gradient(135deg,var(--blue),#1020cc);color:white;box-shadow:0 6px 24px rgba(30,60,255,.3);}
+.price-btn.paid-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(30,60,255,.5);}
+
+/* TESTIMONIAL / STATS */
+.stats{position:relative;z-index:10;padding:40px 20px;}
+.stats-inner{max-width:700px;margin:0 auto;}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.stat-box{background:var(--card);border:1px solid var(--border);padding:18px;text-align:center;}
+.stat-num{font-family:var(--fd);font-size:28px;color:var(--blue3);}
+.stat-lbl{font-size:9px;letter-spacing:3px;color:#3a3a7a;margin-top:4px;}
+
+/* FAQ */
+.faq{position:relative;z-index:10;padding:40px 20px 80px;}
+.faq-inner{max-width:700px;margin:0 auto;}
+.faq-item{background:var(--card);border:1px solid var(--border);margin-bottom:8px;overflow:hidden;}
+.faq-q{padding:15px 16px;font-size:13px;font-weight:600;color:var(--bright);cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;}
+.faq-q:hover{color:var(--white);}
+.faq-arr{font-size:10px;color:var(--blue3);transition:transform .2s;}
+.faq-item.open .faq-arr{transform:rotate(90deg);}
+.faq-a{font-size:12px;color:var(--text);line-height:1.7;padding:0 16px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
+.faq-item.open .faq-a{max-height:200px;padding:0 16px 14px;}
+
+/* BOTTOM CTA */
+.bottom-cta{position:relative;z-index:10;padding:60px 20px;text-align:center;background:linear-gradient(180deg,transparent,rgba(10,20,80,.3));}
+.bottom-cta .hero-title{font-size:clamp(24px,8vw,50px);}
+.bottom-cta .hero-btns{margin:24px auto 0;}
+
+/* FOOTER */
+footer{position:relative;z-index:10;padding:20px;text-align:center;border-top:1px solid var(--border);font-size:10px;color:#3a3a7a;letter-spacing:2px;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(30,60,255,.4);}50%{box-shadow:0 0 40px rgba(30,60,255,.7);}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="scan"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SOLO <span>TRACKER</span></div>
+  <a href="#pricing" class="nav-cta">GET NOW</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">⚡ SYSTEM ACTIVATED — 2026</div>
+  <h1 class="hero-title">LEVEL UP<span>YOUR LIFE</span></h1>
+  <div class="hero-sub">HABIT TRACKER · QUEST SYSTEM · BOSS BATTLES</div>
+  <div class="hero-divider"><div class="hero-line"></div><div class="hero-gem"></div><div class="hero-line"></div></div>
+  <p class="hero-desc">
+    <strong>2026 tumhara comeback year hai.</strong> Ek tracker jo sirf habits nahi track karta — 
+    tumhe ek RPG game ki tarah level up karta hai. Daily quests, XP system, boss fights — real life mein.
+  </p>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-primary">🔥 ₹149 MEIN ABHI LO</a>
+    <a href="#pricing" class="btn-secondary">FREE VERSION DEKHEIN</a>
+  </div>
+  <div class="hero-note">✓ ONE-TIME PAYMENT · NO SUBSCRIPTION · INSTANT DOWNLOAD</div>
+</section>
+
+<!-- MOCKUP PREVIEW -->
+<section class="preview-section">
+  <div class="preview-inner reveal">
+    <div class="section-tag">PRODUCT PREVIEW</div>
+    <h2 class="section-title">Andar Kya <span>Milega?</span></h2>
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="mockup-dot" style="background:#ff5f57;"></div>
+        <div class="mockup-dot" style="background:#febc2e;"></div>
+        <div class="mockup-dot" style="background:#28c840;"></div>
+        <span style="font-size:9px;letter-spacing:3px;color:#3a3a7a;margin-left:8px;">RAJAN — SOLO LEVELING SYSTEM</span>
+      </div>
+      <div class="mockup-screen">
+        <div class="mock-card">
+          <div class="mock-label">CURRENT LEVEL</div>
+          <div class="mock-val">LV.12</div>
+          <div class="mock-bar"><div class="mock-fill" style="width:68%;background:linear-gradient(90deg,#2040ff,#00ccff);"></div></div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-label">TOTAL XP</div>
+          <div class="mock-val gold">4,820</div>
+          <div class="mock-bar"><div class="mock-fill" style="width:48%;background:linear-gradient(90deg,#c8961e,#e2b040);"></div></div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-label">STREAK</div>
+          <div class="mock-val green">🔥 14</div>
+          <div class="mock-bar"><div class="mock-fill" style="width:80%;background:linear-gradient(90deg,#00cc44,#00ff88);"></div></div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-label">THIS MONTH</div>
+          <div class="mock-val" style="color:#ff2244;">₹3,240</div>
+          <div class="mock-bar"><div class="mock-fill" style="width:35%;background:linear-gradient(90deg,#ff2244,#ff4466);"></div></div>
+        </div>
+        <div class="mock-full">
+          <div class="mock-quest">
+            <div class="mock-check">✓</div>
+            <div class="mock-qname">Morning Workout</div>
+            <div class="mock-xp">+50 XP</div>
+          </div>
+          <div class="mock-quest">
+            <div class="mock-check">✓</div>
+            <div class="mock-qname">10 Min Planning</div>
+            <div class="mock-xp">+30 XP</div>
+          </div>
+          <div class="mock-quest">
+            <div class="mock-check empty"></div>
+            <div class="mock-qname" style="opacity:.5;">Deep Work 2hrs</div>
+            <div class="mock-xp" style="opacity:.4;">+80 XP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div class="section-tag reveal">FEATURES</div>
+    <h2 class="section-title reveal">Kya Kya <span>Milega?</span></h2>
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <div class="feat-free">FREE</div>
+        <div class="feat-icon">⚡</div>
+        <div class="feat-name">DAILY QUESTS</div>
+        <div class="feat-desc">Apne daily tasks ko RPG quests ki tarah complete karo. Har kaam mein XP milega.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-free">FREE</div>
+        <div class="feat-icon">📈</div>
+        <div class="feat-name">XP & LEVELING</div>
+        <div class="feat-desc">Real-time level up system. Jaise jaise kaam karo, tumhara character strong hota jaayega.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-locked">PRO</div>
+        <div class="feat-icon">👾</div>
+        <div class="feat-name">BOSS BATTLES</div>
+        <div class="feat-desc">Har hafte ek boss fight. Weekly goals ko boss ki tarah defeat karo aur special rewards pao.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-locked">PRO</div>
+        <div class="feat-icon">💰</div>
+        <div class="feat-name">EXPENSE TRACKER</div>
+        <div class="feat-desc">Monthly, weekly, daily kharch track karo. Paise control mein rakho — ek hi app mein.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-locked">PRO</div>
+        <div class="feat-icon">🎯</div>
+        <div class="feat-name">SKILL XP SYSTEM</div>
+        <div class="feat-desc">4 real-life skills track karo — Emotional Control, Observation, Strategy, Influence.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-locked">PRO</div>
+        <div class="feat-icon">📅</div>
+        <div class="feat-name">HABIT CALENDAR</div>
+        <div class="feat-desc">Visual calendar mein dekho kab kab habits complete ki. Streak aur patterns clearly dikhte hain.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-tag reveal">PRICING</div>
+    <h2 class="section-title reveal">Choose Your <span>Path</span></h2>
+    <div class="price-grid">
+      <!-- FREE -->
+      <div class="price-card reveal">
+        <div class="price-plan">STARTER RANK</div>
+        <div class="price-amount free">FREE</div>
+        <div class="price-period">FOREVER FREE</div>
+        <div class="price-divider"></div>
+        <div class="price-feature"><span class="tick">✓</span> Daily Quests (3 habits)</div>
+        <div class="price-feature"><span class="tick">✓</span> XP & Leveling System</div>
+        <div class="price-feature"><span class="tick">✓</span> Basic Stats Dashboard</div>
+        <div class="price-feature"><span class="cross">✕</span> <span style="opacity:.4;">Boss Battle System</span></div>
+        <div class="price-feature"><span class="cross">✕</span> <span style="opacity:.4;">Expense Tracker</span></div>
+        <div class="price-feature"><span class="cross">✕</span> <span style="opacity:.4;">Skill XP System</span></div>
+        <a href="#" class="price-btn free-btn" id="freeBtn">FREE MEIN LO</a>
+      </div>
+      <!-- PRO -->
+      <div class="price-card featured reveal">
+        <div class="price-badge">BEST VALUE</div>
+        <div class="price-plan">S-RANK HUNTER</div>
+        <div class="price-amount paid">₹149</div>
+        <div class="price-period">ONE-TIME · LIFETIME ACCESS</div>
+        <div class="price-divider"></div>
+        <div class="price-feature"><span class="tick">✓</span> Unlimited Daily Habits</div>
+        <div class="price-feature"><span class="tick">✓</span> Full XP & Level System</div>
+        <div class="price-feature"><span class="lock">★</span> Boss Battle System</div>
+        <div class="price-feature"><span class="lock">★</span> Expense Tracker</div>
+        <div class="price-feature"><span class="lock">★</span> Skill XP (4 skills)</div>
+        <div class="price-feature"><span class="lock">★</span> Habit Calendar</div>
+        <a href="#" class="price-btn paid-btn" id="buyBtn">🔥 ABHI KHARIDO</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px;font-size:10px;color:#3a3a7a;letter-spacing:2px;">⚡ FILE TURANT EMAIL PE MILEGI · NO SUBSCRIPTION · ONE-TIME PAYMENT</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner reveal">
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num">500+</div>
+        <div class="stat-lbl">USERS</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-lbl">RATING</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">₹149</div>
+        <div class="stat-lbl">ONE TIME</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="section-tag reveal">FAQ</div>
+    <h2 class="section-title reveal">Common <span>Questions</span></h2>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">File kaise milegi? <span class="faq-arr">▶</span></div>
+      <div class="faq-a">Payment ke baad turant tumhari email pe .html file aa jaayegi. Koi app download nahi karna — seedha browser mein open karo aur use karo.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">Kya phone pe chalega? <span class="faq-arr">▶</span></div>
+      <div class="faq-a">Haan! Fully mobile-responsive hai. Chrome ya koi bhi browser mein open karo — bilkul app jaisa feel aayega. Data bhi phone mein save rehta hai.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">Internet chahiye kya use karne ke liye? <span class="faq-arr">▶</span></div>
+      <div class="faq-a">Ek baar download kar lo — phir bina internet ke bhi kaam karta hai. Data locally tumhare device mein save hota hai.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">Refund milega kya? <span class="faq-arr">▶</span></div>
+      <div class="faq-a">Digital product hai isliye refund possible nahi hai. Lekin free version pehle try karo — agar pasand aaya tabhi paid lo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="hero-tag">⚔️ YOUR JOURNEY STARTS NOW</div>
+  <h2 class="hero-title" style="font-size:clamp(26px,8vw,52px);opacity:1;animation:none;">2026 MEIN<span>COMEBACK KAR</span></h2>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-primary">🔥 ₹149 MEIN ABHI LO</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 SOLO LEVELING TRACKER · MADE WITH ⚡ IN INDIA
+</footer>
+
+<script>
+// FAQ Toggle
+function toggleFaq(el){
+  const item=el.parentElement;
+  item.classList.toggle('open');
+}
+
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Button links — update these with your actual payment links
+document.getElementById('buyBtn').href='#'; // Instamojo link yahan daalo
+document.getElementById('freeBtn').href='#'; // Free file link yahan daalo
+</script>
+</body>
+</html>
